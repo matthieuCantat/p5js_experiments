@@ -7,6 +7,12 @@ var hierarchy = {
         "user_interaction_A": {
             "m": [0, 70, 0, 1, 1],
         },
+        "user_interaction_B": {
+            "m": [70, 0, 0, 1, 1],
+        },
+        "user_interaction_C": {
+            "m": [0, -70, 0, 1, 1],
+        },
         "round_center": {
             "m": null,
         },
@@ -366,8 +372,7 @@ shapes["user_interaction_A"] = {
             stroke_color: "black",
             stroke_width: 1,
         }
-    ],
-    */
+    ],*/
     interaction_shapes: [
     {
         m : [0, -80, 0, 50, 50],
@@ -375,7 +380,6 @@ shapes["user_interaction_A"] = {
     }
     ] 
 } 
-
 options["user_interaction_A"] = {    
     transform_settings : {
         parent_limit_space : false,
@@ -403,6 +407,102 @@ options["user_interaction_A"] = {
     }
 }
 
+
+
+
+shapes["user_interaction_B"] = {
+    /*
+    shapes : [
+        {
+            m : [-80, 0, 0, 50, 50],
+            color: "pink",
+            type : 'rectangle',
+            stroke_color: "black",
+            stroke_width: 1,
+        }
+    ],*/
+    interaction_shapes: [
+    {
+        m : [-80, 0, 0, 50, 50],
+        "type": "rectangle",      
+    }
+    ] 
+} 
+options["user_interaction_B"] = {    
+    transform_settings : {
+        parent_limit_space : false,
+        translate_limits: [[-70,0],[-0,0]],
+        rotate_limits: [0,180],
+    },
+    interaction_settings : {
+        "enable": true,
+        "coef": 1.0,
+        "rotate_resolution_priority": 1.0,
+        "radius_threshold": 0,
+        "do_translation": true,
+        priority : 4,
+    },
+    dyn_settings : {
+        'enable':true,
+        'mass':0.1,
+        'friction_translate':0.001,
+        'friction_rotate':0.001,
+        'speed_limit_translate': 3000,
+        'speed_limit_rotate':1000.3,		
+    },
+    debug : {
+    "shape_interaction_visibility": true,
+    }
+}
+
+
+
+
+
+shapes["user_interaction_C"] = {
+    /*
+    shapes : [
+        {
+            m : [0, 80, 0, 50, 50],
+            color: "pink",
+            type : 'rectangle',
+            stroke_color: "black",
+            stroke_width: 1,
+        }
+    ],*/
+    interaction_shapes: [
+    {
+        m : [0, 80, 0, 50, 50],
+        "type": "rectangle",      
+    }
+    ] 
+} 
+options["user_interaction_C"] = {    
+    transform_settings : {
+        parent_limit_space : false,
+        translate_limits: [[-70,0],[-0,70]],
+        rotate_limits: [0,90],
+    },
+    interaction_settings : {
+        "enable": true,
+        "coef": 1.0,
+        "rotate_resolution_priority": 1.0,
+        "radius_threshold": 0,
+        "do_translation": true,
+        priority : 4,
+    },
+    dyn_settings : {
+        'enable':true,
+        'mass':0.1,
+        'friction_translate':0.001,
+        'friction_rotate':0.001,
+        'speed_limit_translate': 3000,
+        'speed_limit_rotate':1000.3,		
+    },
+    debug : {
+    "shape_interaction_visibility": true,
+    }
+}
 
 
 

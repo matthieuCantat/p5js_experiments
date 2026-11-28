@@ -246,7 +246,7 @@ export class body
 			vCenter_to_userFirstGrab_mLocal : null,
 			pUser : this.Game_engine.User.Coords.p,
 			vOffset : null,	
-			//isActive : logic => { return (this.interaction.vCenter_to_userFirstGrab_mLocal !== null) },
+			isActive : logic => { return (this.interaction.vCenter_to_userFirstGrab_mLocal !== null) },
 			isLastActive : false,
 		}
 

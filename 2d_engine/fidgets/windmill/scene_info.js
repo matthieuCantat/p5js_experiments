@@ -49,6 +49,199 @@ scene_info.cns = [
 
 
 
+//__________________________________user_interaction_B - TRANSFORM LIMIT - ROTATE
+
+
+{
+    mode: 'expression',
+    A : [ 'user_interaction_B', 'trsf.get_local_modif().getTranslateX()' ],
+    B : [ 'user_interaction_B', 'trsf.get_local_modif().getRotation()' ],
+    condition : '( B / 180 ) < 0.5',
+    expression : ` ( A / -70 )  < 1.0 - ${T_BUFFER} ? [0,0] : [0,180] `,
+    out : [ 'user_interaction_B', 'trsf.transform_limit_args.rotate_limits' ],
+},
+{
+    mode: 'expression',
+    A : [ 'user_interaction_B', 'trsf.get_local_modif().getRotation()' ],
+    condition : '( A / 180 ) < 0.5',
+    expression : `( A / 180 ) < 0.0 + ${R_BUFFER} ? [-70,0] : [-70,-70]`,
+    out : [ 'user_interaction_B', 'trsf.transform_limit_args.translate_limits[0]' ],
+},
+{
+    mode: 'expression',
+    A : [ 'user_interaction_B', 'trsf.get_local_modif().getRotation()' ],
+    condition : '0.5 < ( A / 180 )',
+    expression : `1.0 - ${R_BUFFER} < ( A / 180 ) ? [-140,-70] : [-70,-70]`,
+    out : [ 'user_interaction_B', 'trsf.transform_limit_args.translate_limits[0]' ],
+},
+
+
+//__________________________________user_interaction_C - TRANSFORM LIMIT - ROTATE
+
+
+{
+    mode: 'expression',
+    A : [ 'user_interaction_C', 'trsf.get_local_modif().getTranslateY()' ],
+    B : [ 'user_interaction_C', 'trsf.get_local_modif().getRotation()' ],
+    condition : '( B / 90 ) < 0.5',
+    expression : ` ( A / 70 )  < 1.0 - ${T_BUFFER} ? [0,0] : [0,90] `,
+    out : [ 'user_interaction_C', 'trsf.transform_limit_args.rotate_limits' ],
+},
+{
+    mode: 'expression',
+    A : [ 'user_interaction_C', 'trsf.get_local_modif().getRotation()' ],
+    expression : `( A / 90 ) < 0.0 + ${R_BUFFER} ? [0,70] : [70,70]`,
+    out : [ 'user_interaction_C', 'trsf.transform_limit_args.translate_limits[1]' ],
+},
+{
+    mode: 'expression',
+    A : [ 'user_interaction_C', 'trsf.get_local_modif().getRotation()' ],
+    expression : `1.0 - ${R_BUFFER} < ( A / 90 ) ? [-70,0] : [0,0]`,
+    out : [ 'user_interaction_C', 'trsf.transform_limit_args.translate_limits[0]' ],
+},
+
+
+
+//__________________________________user_interaction_A - INSTANCE
+{
+    mode: 'expression',
+    A : [ 'user_interaction_A', 'trsf.get_local_modif().getTranslateY()' ],
+    B : [ 'user_interaction_A', 'trsf.get_local_modif().getTranslateX()' ],
+    USED : [ 'user_interaction_A', 'interaction.isLastActive' ],
+    condition :  'USED',
+    expression : 'A + 70 + B',
+    out : [ 'user_interaction_B', 'trsf.setTranslateX()' ],
+}, 
+{
+    mode: 'expression',
+    A : [ 'user_interaction_A', 'trsf.get_local_modif().getTranslateY()' ],
+    USED : [ 'user_interaction_A', 'interaction.isLastActive' ],
+    condition :  'USED',
+    expression : 'A * -1 - 70',
+    out : [ 'user_interaction_C', 'trsf.setTranslateY()' ],
+}, 
+{
+    mode: 'expression',
+    A : [ 'user_interaction_A', 'trsf.get_local_modif().getTranslateX()' ],
+    USED : [ 'user_interaction_A', 'interaction.isLastActive' ],
+    condition :  'USED',
+    expression : 'A',
+    out : [ 'user_interaction_C', 'trsf.setTranslateX()' ],
+}, 
+{
+    mode: 'expression',
+    A : [ 'user_interaction_A', 'trsf.get_local_modif().getRotation()' ],
+    USED : [ 'user_interaction_A', 'interaction.isLastActive' ],
+    condition :  'USED',
+    expression : 'A / 270 * 180',
+    out : [ 'user_interaction_B', 'trsf.setRotationDeg()' ],
+}, 
+{
+    mode: 'expression',
+    A : [ 'user_interaction_A', 'trsf.get_local_modif().getRotation()' ],
+    USED : [ 'user_interaction_A', 'interaction.isLastActive' ],
+    condition :  'USED',
+    expression : 'A / 270 * 90',
+    out : [ 'user_interaction_C', 'trsf.setRotationDeg()' ],
+}, 
+//__________________________________user_interaction_B - INSTANCE
+
+{
+    mode: 'expression',
+    A : [ 'user_interaction_B', 'trsf.get_local_modif().getTranslateX()' ],
+    B : [ 'user_interaction_B', 'trsf.get_local_modif().getRotation()' ],
+    USED : [ 'user_interaction_B', 'interaction.isLastActive' ],
+    condition :  '( USED )&&( B / 180 < 0.5 )',
+    expression : 'A + 70',
+    out : [ 'user_interaction_A', 'trsf.setTranslateY()' ],
+}, 
+{
+    mode: 'expression',
+    A : [ 'user_interaction_B', 'trsf.get_local_modif().getTranslateX()' ],
+    B : [ 'user_interaction_B', 'trsf.get_local_modif().getRotation()' ],
+    USED : [ 'user_interaction_B', 'interaction.isLastActive' ],
+    condition :  '( USED )&&( B / 180 < 0.5 )',
+    expression : 'A * -1 - 70',
+    out : [ 'user_interaction_C', 'trsf.setTranslateY()' ],
+},  
+{
+    mode: 'expression',
+    A : [ 'user_interaction_B', 'trsf.get_local_modif().getTranslateX()' ],
+    B : [ 'user_interaction_B', 'trsf.get_local_modif().getRotation()' ],
+    USED : [ 'user_interaction_B', 'interaction.isLastActive' ],
+    condition :  '( USED )&&( 0.5 < B / 180 )',
+    expression : 'A + 70' ,
+    out : [ 'user_interaction_A', 'trsf.setTranslateX()' ],
+}, 
+{
+    mode: 'expression',
+    A : [ 'user_interaction_B', 'trsf.get_local_modif().getTranslateX()' ],
+    B : [ 'user_interaction_B', 'trsf.get_local_modif().getRotation()' ],
+    USED : [ 'user_interaction_B', 'interaction.isLastActive' ],
+    condition :  '( USED )&&( 0.5 < B / 180 )',
+    expression : 'A + 70',
+    out : [ 'user_interaction_C', 'trsf.setTranslateX()' ],
+},  
+{
+    mode: 'expression',
+    A : [ 'user_interaction_B', 'trsf.get_local_modif().getRotation()' ],
+    USED : [ 'user_interaction_B', 'interaction.isLastActive' ],
+    condition :  'USED',
+    expression : 'A / 180 * 270',
+    out : [ 'user_interaction_A', 'trsf.setRotationDeg()' ],
+}, 
+{
+    mode: 'expression',
+    A : [ 'user_interaction_B', 'trsf.get_local_modif().getRotation()' ],
+    USED : [ 'user_interaction_B', 'interaction.isLastActive' ],
+    condition :  'USED',
+    expression : 'A / 180 * 90',
+    out : [ 'user_interaction_C', 'trsf.setRotationDeg()' ],
+}, 
+
+//__________________________________user_interaction_C - INSTANCE
+{
+    mode: 'expression',
+    A : [ 'user_interaction_C', 'trsf.get_local_modif().getTranslateY()' ],
+    B : [ 'user_interaction_C', 'trsf.get_local_modif().getTranslateX()' ],
+    USED : [ 'user_interaction_C', 'interaction.isLastActive' ],
+    condition :  'USED',
+    expression : 'A *-1 + 70 + B',
+    out : [ 'user_interaction_B', 'trsf.setTranslateX()' ],
+}, 
+{
+    mode: 'expression',
+    A : [ 'user_interaction_C', 'trsf.get_local_modif().getTranslateY()' ],
+    USED : [ 'user_interaction_C', 'interaction.isLastActive' ],
+    condition :  'USED',
+    expression : 'A * -1 + 70',
+    out : [ 'user_interaction_A', 'trsf.setTranslateY()' ],
+}, 
+{
+    mode: 'expression',
+    A : [ 'user_interaction_C', 'trsf.get_local_modif().getTranslateX()' ],
+    USED : [ 'user_interaction_C', 'interaction.isLastActive' ],
+    condition :  'USED',
+    expression : 'A',
+    out : [ 'user_interaction_A', 'trsf.setTranslateX()' ],
+}, 
+{
+    mode: 'expression',
+    A : [ 'user_interaction_C', 'trsf.get_local_modif().getRotation()' ],
+    USED : [ 'user_interaction_C', 'interaction.isLastActive' ],
+    condition :  'USED',
+    expression : 'A / 90 * 180',
+    out : [ 'user_interaction_B', 'trsf.setRotationDeg()' ],
+}, 
+{
+    mode: 'expression',
+    A : [ 'user_interaction_C', 'trsf.get_local_modif().getRotation()' ],
+    USED : [ 'user_interaction_C', 'interaction.isLastActive' ],
+    condition :  'USED',
+    expression : 'A / 90 * 270',
+    out : [ 'user_interaction_A', 'trsf.setRotationDeg()' ],
+}, 
+
 
 
 
