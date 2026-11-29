@@ -41,6 +41,7 @@ scene_info.cns = [
 {
     mode: 'expression',
     A : [ 'user_interaction_A', 'trsf.get_local_modif().getRotation()' ],
+    condition : '( A / 270 ) < 0.5',
     expression : `( A / 270 ) < 0.0 + ${R_BUFFER} ? [-70,0] : [-70,-70]`,
     out : [ 'user_interaction_A', 'trsf.transform_limit_args.translate_limits[1]' ],
 },
@@ -50,6 +51,16 @@ scene_info.cns = [
     expression : ` 1.0 - ${R_BUFFER} < ( A / 270 )? [-70,0] : [0,0]`,
     out : [ 'user_interaction_A', 'trsf.transform_limit_args.translate_limits[0]' ],
 },
+/*
+{
+    mode: 'expression',
+    A : [ 'user_interaction_A', 'trsf.get_local_modif().getTranslateX()' ],
+    B : [ 'user_interaction_A', 'trsf.get_local_modif().getRotation()' ],
+    condition : '0.5 < ( B / 270 )',
+    expression : ` A < -60 + ${R_BUFFER} ? [-170,0] : [-70,-70]`,
+    out : [ 'user_interaction_A', 'trsf.transform_limit_args.translate_limits[1]' ],
+},
+*/
 
 
 
@@ -415,8 +426,7 @@ scene_info.cns = [
 {
     mode: 'expression',
     A : [ 'user_interaction_A', 'trsf.get_local().getRotation()' ],
-    USED : [ 'user_interaction_A', 'interaction.isLastActive' ],
-    //condition :  'USED',
+    condition :  '( 0 < A )&&( A < 270 )',
     expression : ' A',
     out : [ 'traps', 'trsf.set_local_rotationDeg()' ],
 }, 
