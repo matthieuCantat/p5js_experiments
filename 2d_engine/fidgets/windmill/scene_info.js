@@ -16,6 +16,10 @@ let R_BUFFER = 0.01
 scene_info.cns = [
 
 
+/////////////////////////////////////////////////////////////////
+/////////////////////////////////// INTERACTION - TRANSFORM LIMIT
+/////////////////////////////////////////////////////////////////
+
 //__________________________________user_interaction_A - TRANSFORM LIMIT - ROTATE
 
 {
@@ -102,6 +106,27 @@ scene_info.cns = [
 
 
 
+//__________________________________user_interaction_B - TRANSFORM LIMIT - ROTATE
+
+{
+    mode: 'expression',
+    A : [ 'user_interaction_B', 'trsf.get_local_modif().getRotation()' ],
+    expression : `(0.0 + ${R_BUFFER} < ( A / 180 ))&&( ( A / 180 ) < 1.0 - ${R_BUFFER} ) ? [70,70] : [0,70]`,
+    out : [ 'user_interaction_D', 'trsf.transform_limit_args.translate_limits[0]' ],
+},
+
+
+
+
+
+
+
+
+/////////////////////////////////////////////////////////////////
+/////////////////////////////////// INTERACTIONS - INSTANCES
+/////////////////////////////////////////////////////////////////
+
+
 //__________________________________user_interaction_A - INSTANCE
 {
     mode: 'expression',
@@ -111,6 +136,15 @@ scene_info.cns = [
     condition :  'USED',
     expression : 'A + 70 + B',
     out : [ 'user_interaction_B', 'trsf.setTranslateX()' ],
+}, 
+{
+    mode: 'expression',
+    A : [ 'user_interaction_A', 'trsf.get_local_modif().getTranslateY()' ],
+    B : [ 'user_interaction_A', 'trsf.get_local_modif().getTranslateX()' ],
+    USED : [ 'user_interaction_A', 'interaction.isLastActive' ],
+    condition :  'USED',
+    expression : 'A * -1 - 70 + B',
+    out : [ 'user_interaction_D', 'trsf.setTranslateX()' ],
 }, 
 {
     mode: 'expression',
@@ -184,6 +218,24 @@ scene_info.cns = [
 },  
 {
     mode: 'expression',
+    A : [ 'user_interaction_B', 'trsf.get_local_modif().getTranslateX()' ],
+    B : [ 'user_interaction_B', 'trsf.get_local_modif().getRotation()' ],
+    USED : [ 'user_interaction_B', 'interaction.isLastActive' ],
+    condition :  '( USED )&&( 0.5 < B / 180 )',
+    expression : 'A + 70',
+    out : [ 'user_interaction_D', 'trsf.setTranslateX()' ],
+}, 
+{
+    mode: 'expression',
+    A : [ 'user_interaction_B', 'trsf.get_local_modif().getTranslateX()' ],
+    B : [ 'user_interaction_B', 'trsf.get_local_modif().getRotation()' ],
+    USED : [ 'user_interaction_B', 'interaction.isLastActive' ],
+    condition :  '( USED )&&( B / 180 < 0.5)',
+    expression : 'A * -1 - 70',
+    out : [ 'user_interaction_D', 'trsf.setTranslateX()' ],
+}, 
+{
+    mode: 'expression',
     A : [ 'user_interaction_B', 'trsf.get_local_modif().getRotation()' ],
     USED : [ 'user_interaction_B', 'interaction.isLastActive' ],
     condition :  'USED',
@@ -208,6 +260,15 @@ scene_info.cns = [
     condition :  'USED',
     expression : 'A *-1 + 70 + B',
     out : [ 'user_interaction_B', 'trsf.setTranslateX()' ],
+}, 
+{
+    mode: 'expression',
+    A : [ 'user_interaction_C', 'trsf.get_local_modif().getTranslateY()' ],
+    B : [ 'user_interaction_C', 'trsf.get_local_modif().getTranslateX()' ],
+    USED : [ 'user_interaction_C', 'interaction.isLastActive' ],
+    condition :  'USED',
+    expression : 'A - 70 + B',
+    out : [ 'user_interaction_D', 'trsf.setTranslateX()' ],
 }, 
 {
     mode: 'expression',
@@ -242,9 +303,42 @@ scene_info.cns = [
     out : [ 'user_interaction_A', 'trsf.setRotationDeg()' ],
 }, 
 
+//__________________________________user_interaction_D - INSTANCE
+
+{
+    mode: 'expression',
+    A : [ 'user_interaction_D', 'trsf.get_local_modif().getTranslateX()' ],
+    USED : [ 'user_interaction_D', 'interaction.isLastActive' ],
+    condition :  'USED',
+    expression : 'A * -1 + 70',
+    out : [ 'user_interaction_A', 'trsf.setTranslateY()' ],
+}, 
+{
+    mode: 'expression',
+    A : [ 'user_interaction_D', 'trsf.get_local_modif().getTranslateX()' ],
+    USED : [ 'user_interaction_D', 'interaction.isLastActive' ],
+    condition :  'USED',
+    expression : 'A * -1 + 70',
+    out : [ 'user_interaction_C', 'trsf.setTranslateY()' ],
+},  
+{
+    mode: 'expression',
+    A : [ 'user_interaction_D', 'trsf.get_local_modif().getTranslateX()' ],
+    USED : [ 'user_interaction_D', 'interaction.isLastActive' ],
+    condition :  'USED',
+    expression : 'A * -1 + 70',
+    out : [ 'user_interaction_B', 'trsf.setTranslateX()' ],
+}, 
 
 
 
+
+
+
+
+/////////////////////////////////////////////////////////////////
+/////////////////////////////////// INTERACTION_A - TO RIG
+/////////////////////////////////////////////////////////////////
 
 
 
@@ -315,6 +409,20 @@ scene_info.cns = [
     expression : ' A * 90 / 270 ',
     out : [ 'rectangle_rotate_top', 'trsf.set_local_rotationDeg()' ],
 }, 
+
+
+// TRAPS ROTATE
+{
+    mode: 'expression',
+    A : [ 'user_interaction_A', 'trsf.get_local().getRotation()' ],
+    USED : [ 'user_interaction_A', 'interaction.isLastActive' ],
+    //condition :  'USED',
+    expression : ' A',
+    out : [ 'traps', 'trsf.set_local_rotationDeg()' ],
+}, 
+
+
+
 
 
 // OTHER TRAPS TRANSLATE

@@ -13,6 +13,9 @@ var hierarchy = {
         "user_interaction_C": {
             "m": [0, -70, 0, 1, 1],
         },
+        "user_interaction_D": {
+            "m": [-70, 0, 0, 1, 1],
+        },
         "round_center": {
             "m": null,
         },
@@ -504,6 +507,54 @@ options["user_interaction_C"] = {
     }
 }
 
+
+
+
+shapes["user_interaction_D"] = {
+    /*
+    shapes : [
+        {
+            m : [80, 0, 0, 50, 50],
+            color: "pink",
+            type : 'rectangle',
+            stroke_color: "black",
+            stroke_width: 1,
+        }
+    ],
+    */
+    interaction_shapes: [
+    {
+        m : [80, 0, 0, 50, 50],
+        "type": "rectangle",      
+    }
+    ] 
+} 
+options["user_interaction_D"] = {    
+    transform_settings : {
+        parent_limit_space : false,
+        translate_limits: [[0,70],[-0,0]],
+        rotate_limits: [0,0],
+    },
+    interaction_settings : {
+        "enable": true,
+        "coef": 1.0,
+        "rotate_resolution_priority": 1.0,
+        "radius_threshold": 0,
+        "do_translation": true,
+        priority : 4,
+    },
+    dyn_settings : {
+        'enable':true,
+        'mass':0.1,
+        'friction_translate':0.001,
+        'friction_rotate':0.001,
+        'speed_limit_translate': 3000,
+        'speed_limit_rotate':1000.3,		
+    },
+    debug : {
+    "shape_interaction_visibility": true,
+    }
+}
 
 
 export function get_windmill_objs()
