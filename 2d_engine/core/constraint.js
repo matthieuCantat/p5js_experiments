@@ -409,11 +409,36 @@ function expression_build( in_expr_txt, in_args )
         {
             
             if( typeof in_args[el] === 'number' )
+            {
                 expr_elements[i] = `${in_args[el]}`
+            }
+            else if( typeof in_args[el] === 'object' )
+            {
+                if( in_args[el].length == 2 )
+                {
+                    expr_elements[i] = `${el}.${in_args[el][1]}`  
+                    args_names.push(el)
+                }
+                else if( in_args[el].length == 3 )
+                {
+                    let attr = in_args[el][1]
+                    let offset_expr = in_args[el][2] 
+                    
+                    let offset_expr_start = offset_expr.split(' x ')[0]
+                    let offset_expr_end = offset_expr.split(' x ')[1]
+
+                    expr_elements[i] = `${offset_expr_start} ${el}.${attr} ${offset_expr_end}`  
+                    args_names.push(el)
+                }
+                else
+                {
+                    console.error(`expression argument wrong list length ${in_args[el].length}`)
+                }
+
+            }
             else
             {
-                expr_elements[i] = `${el}.${in_args[el][1]}`  
-                args_names.push(el)
+                console.error('expression argument unreconnize')
             }
                   
         }
