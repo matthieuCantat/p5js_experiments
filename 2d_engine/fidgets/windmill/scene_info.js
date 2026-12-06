@@ -543,7 +543,7 @@ scene_info.cns = [
 {
     mode: 'expression',
     ROT : [ 'user_interaction_A', 'trsf.get_local_modif().getRotation()' ],
-    condition :  '(( 1 < ROT )&&( ROT < 270 ))||(( 270 < ROT )&&( ROT < 359 ))',
+    condition :  '(( 1 < ROT )&&( ROT < 269 ))||(( 271 < ROT )&&( ROT < 359 ))',
     expression : ' ROT ',
     out : [ 'traps', 'trsf.set_local_modif_rotationDeg()' ],
 }, 
@@ -551,7 +551,7 @@ scene_info.cns = [
 
 {
     mode: 'expression',
-    TY_START : [ 'user_interaction_A', 'trsf.get_local_modif().getTranslateY()', '( x / -70 ) < 0.5' ],
+    TY_START : [ 'user_interaction_A', 'trsf.get_local_modif().getTranslateY()', '( x / -70 ) < 0.7' ],
     USER : [ 'user_interaction_A', 'interaction.isLastActive' ],
     condition : '( USER !== null )&&( TY_START )',
     expression : '0',
@@ -560,10 +560,10 @@ scene_info.cns = [
 
 {
     mode: 'expression',
-    TY_END : [ 'user_interaction_A', 'trsf.get_local_modif().getTranslateX()', ' 0.5 < ( x / -70 )' ],
+    TY_END : [ 'user_interaction_A', 'trsf.get_local_modif().getTranslateX()', ' 0.3 < ( x / -70 ) ' ],
     ROT : [ 'user_interaction_A', 'trsf.get_local().getRotation()' ],
     USER : [ 'user_interaction_A', 'interaction.isLastActive' ],
-    condition : '( USER !== null )&&( TY_END )&&( ROT < 270 )',
+    condition : '( USER !== null )&&( TY_END )&&(  269 < ROT )',
     expression : 'ROT',
     out : [ 'traps', 'trsf.set_local_modif_rotationDeg()' ],
 },  
