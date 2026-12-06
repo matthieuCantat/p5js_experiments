@@ -322,6 +322,11 @@ export class gameEngine {
 
         this.EventActions.update()
 
+        
+        for( let elem in this.Objs )
+            this.Objs[elem].store_dynamic_data()
+        
+
         this.Time.update()
     }
 

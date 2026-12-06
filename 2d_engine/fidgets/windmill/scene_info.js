@@ -461,18 +461,6 @@ scene_info.cns = [
 }, 
 
 
-// TRAPS ROTATE
-{
-    mode: 'expression',
-    A : [ 'user_interaction_A', 'trsf.get_local().getRotation()' ],
-    condition :  '(( 0 < A )&&( A < 270 ))||(( 270 < A )&&( A < 359 ))',
-    expression : ' A ',
-    out : [ 'traps', 'trsf.set_local_rotationDeg()' ],
-}, 
-
-
-
-
 
 // OTHER TRAPS TRANSLATE
 {
@@ -551,40 +539,36 @@ scene_info.cns = [
 
 // STOP DYN ROTATION
 
+// TRAPS ROTATE
+{
+    mode: 'expression',
+    ROT : [ 'user_interaction_A', 'trsf.get_local_modif().getRotation()' ],
+    condition :  '(( 1 < ROT )&&( ROT < 270 ))||(( 270 < ROT )&&( ROT < 359 ))',
+    expression : ' ROT ',
+    out : [ 'traps', 'trsf.set_local_modif_rotationDeg()' ],
+}, 
+
 
 {
     mode: 'expression',
-    A : [ 'user_interaction_A', 'trsf.get_local_modif().getTranslateY()' ],
+    TY_START : [ 'user_interaction_A', 'trsf.get_local_modif().getTranslateY()', '( x / -70 ) < 0.5' ],
     USER : [ 'user_interaction_A', 'interaction.isLastActive' ],
-    condition : '( USER !== null )&&( ( A / -70 ) < 0.5  )',
+    condition : '( USER !== null )&&( TY_START )',
     expression : '0',
     out : [ 'traps', 'trsf.set_local_modif_rotationDeg()' ],
 },  
+
 {
     mode: 'expression',
-    A : [ 'user_interaction_A', 'trsf.get_local_modif().getTranslateY()' ],
-    USER : [ 'user_interaction_A', 'interaction.isLastActive' ],
-    condition : '( USER !== null )&&( 0.5 > ( A / -70 ) )',
-    expression : '0',
-    out : [ 'traps', 'trsf.dyn_data.angular_momentum' ],
-},  
-{
-    mode: 'expression',
-    A : [ 'user_interaction_A', 'trsf.get_local_modif().getTranslateX()' ],
+    TY_END : [ 'user_interaction_A', 'trsf.get_local_modif().getTranslateX()', ' 0.5 < ( x / -70 )' ],
     ROT : [ 'user_interaction_A', 'trsf.get_local().getRotation()' ],
     USER : [ 'user_interaction_A', 'interaction.isLastActive' ],
-    condition : '( USER !== null )&&( 0.5 < ( A / -70 ) )&&( ROT <= 270 )',
-    expression : '0',
+    condition : '( USER !== null )&&( TY_END )&&( ROT < 270 )',
+    expression : 'ROT',
     out : [ 'traps', 'trsf.set_local_modif_rotationDeg()' ],
 },  
-{
-    mode: 'expression',
-    A : [ 'user_interaction_A', 'trsf.get_local_modif().getTranslateX()' ],
-    USER : [ 'user_interaction_A', 'interaction.isLastActive' ],
-    condition : '( USER !== null )&&( ( A / -70 ) > 0.5 )',
-    expression : '0',
-    out : [ 'traps', 'trsf.dyn_data.angular_momentum' ],
-},  
+
+
 
 ]	
 
@@ -607,16 +591,32 @@ scene_info.eventActions.push(
         action : {
             
             start : {
-                in_args : [ 'root' ],
-                fn : (obj) => {
+                in_args : [ 'root','traps' ],
+                fn : (obj,traps) => {
 
-                    for( let cns of obj.Game_engine.Constraints.data )cns.enable = false
-
-                    obj.Game_engine.Animation.end(  null,{ fade_out_seconds  : 20 } )
+                    for( let cns of obj.Game_engine.Constraints.data )
+                        cns.enable = false
+                    
+                    traps.dyn_settings.enable = false
+                    //obj.Game_engine.Animation.end(  null,{ fade_out_seconds  : 20 } )
                     obj.Game_engine.Animation.start( 
                         `transform_anim`,
                         "windmill_entrance", 
-                        { volume : 1, fade_in_seconds : 20, loop : true, end_fn : ()=>{ for( let cns of obj.Game_engine.Constraints.data )cns.enable = true } } ); //"sfx_wii_short_tick_02"
+                        { volume : 1, 
+                          fade_in_seconds : 20, 
+                          loop : true, 
+                          end_fn : ()=>{ 
+                                for( let cns of obj.Game_engine.Constraints.data )
+                                    cns.enable = true 
+                                
+                                // cancel dyn
+                                traps.dyn_settings.enable = true
+                                //traps.trsf.dyn_data.angular_momentum = 0
+                                //traps.trsf.set_local_modif_rotationDeg(0)
+                                traps.trsf.dyn_data.last_m = traps.trsf.get_local_modif()
+                            } 
+                        } 
+                    ); 
                 },
                 duration : 1,
             },

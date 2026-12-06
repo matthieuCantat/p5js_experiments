@@ -206,7 +206,7 @@ options["traps"]["dyn_settings"] = {
     'friction_translate':0.01,
     'friction_rotate':0.01,
     'speed_limit_translate': 3000,
-    'speed_limit_rotate':100.3,		
+    'speed_limit_rotate':1000.3,		
 }
 options["traps"]["debug"] = {
     "shape_interaction_visibility": true,

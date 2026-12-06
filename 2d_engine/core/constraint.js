@@ -1,6 +1,7 @@
 import Vector2d from '../utils/vector2d.js';
 import Matrix2d from '../utils/matrix2d.js';
 import { project_point_on_line, round } from '../utils/math.js';
+import { float_to_string } from '../utils/string.js';
 import { Logger } from './logger.js';
 
 
@@ -505,7 +506,7 @@ export function build_expression_function( in_expr_txt, in_args, out_attr, in_co
 
 export function execute_expression_function( fn, in_values)
 {
-    var ctx = { round: round }
+    var ctx = { round: round, float_to_string : float_to_string }
     in_values.push(ctx)
     
     return fn(...in_values);

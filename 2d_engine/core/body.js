@@ -522,6 +522,11 @@ export class body
 
 	}
 
+	store_dynamic_data()
+	{
+		this.trsf.update_dynamic_data('init')
+	}
+
 	isSelected()
 	{
 		return this.interaction.vCenter_to_userFirstGrab_mLocal != null
@@ -987,8 +992,8 @@ class Transform
 		}
 
 		this.dyn_data_local = {
-			t_speed : 0,
-			t_speed_last : 0,
+			t_speed : new Vector2d(),
+			t_speed_last : new Vector2d(),
 			r_speed : 0,
 			r_speed_last : 0,
 			t_acceleration : 0,
@@ -1304,22 +1309,8 @@ class Transform
 				this.set_local( m_local )
 			}
 			
-			// DYNAMIC SAVE
-			if( dynamic_space == 'init' )
-			{
-				let m_local = this.get_local_modif()
-				this.update_dynamic_data( m_local )
-			}
-			else if( dynamic_space == 'local' )
-			{
-				let m_local = this.get_local()
-				this.update_dynamic_data( m_local )
-			}
-			else if( dynamic_space == 'world' )
-			{
-				let m_local = this.get()
-				this.update_dynamic_data( m_local )
-			}
+			//this.update_dynamic_data( dynamic_space )
+			
 
 
 			//m = this.update_with_border_collision( m, border_collision_info )
@@ -1398,6 +1389,55 @@ class Transform
 
 
 
+	update_local_with_dynamics( m_local, dyn_settings )
+	{
+		//ADD DYN
+		let userInteracting = this.body.interaction.vCenter_to_userFirstGrab_mLocal !== null
+
+		
+		let p = m_local.get_row(2)
+		let vMomentum = this.dyn_data_local.t_speed.getMult(1-dyn_settings.friction_translate)
+	
+		let pNext = p.getAdd(vMomentum)
+		let aNext = this.dyn_data_local.a_speed*(1-dyn_settings.friction_rotate)
+	
+		if(dyn_settings.enable_gravity)
+		{
+			pNext.add(Transform.GRAVITY_VECTOR.getMult(dyn_settings.mass))
+		}
+
+		for(let i = 0; i < dyn_settings.custom_forces.length; i++)
+		{
+			let force_info = dyn_settings.custom_forces[i]
+			let v = pNext.getSub(force_info.p)
+			
+			if(0 < force_info.influence_radius)
+			{
+				
+				if(v.mag() < force_info.influence_radius)
+				{
+					
+					let vForce =  v.getMult(force_info.strength)
+					pNext.add(vForce)
+				}
+			}
+			else
+			{
+				let vForce = v.getMult(force_info.strength)
+				pNext.add(vForce)
+			}
+			
+		}
+
+		if( userInteracting == false )
+		{
+			m_local.setRow(2,pNext)
+			m_local.rotate(aNext)
+		}
+			
+
+		return m_local
+	}
 
 	update_with_dynamics( m, dyn_settings )
 	{
@@ -1438,7 +1478,7 @@ class Transform
 			}
 			
 		}
-
+		
 		if( userInteracting == false )
 		{
 			m.setRow(2,pNext)
@@ -1771,36 +1811,57 @@ class Transform
 	}
 
 
-	update_dynamic_data(m)
+	update_dynamic_data( dynamic_space )
 	{
+		let m = this.get()
+		if( dynamic_space == 'init' )
+			m = this.get_local_modif()
+		else if( dynamic_space == 'local' )
+			m = this.get_local()
+		else if( dynamic_space == 'world' )
+			m = this.get()
+
+
 		if( this.dyn_data.last_m === null )
 			this.dyn_data.last_m = new Matrix2d(m)
 
-		// momentum
+
+		//=====================================================
+		//========================================= WOLRD SPACE 
+		//=====================================================
+
+		// GET MOMENTUM
 		let p = m.get_row(2)
 		let last_p = this.dyn_data.last_m.get_row(2)
 
 		let momentum = p.getSub(last_p)
 		
-		let momentum_mag = momentum.mag()//Math.max(-dyn_settings.speed_limit_translate,
-		//	Math.min( dyn_settings.speed_limit_translate, momentum.mag()))
+		let momentum_mag = momentum.mag()
 		momentum.normalize()
 		momentum.mult(momentum_mag)	
 		this.dyn_data.momentum = momentum	
 
-		// angular momentum
-		let angular_momentum = m.getRotation() - this.dyn_data.last_m.getRotation()
-		
+
+
+		// GET ANGULAR MOMENTUM
+		let r = m.getRotation();
+		let rLast = this.dyn_data.last_m.getRotation();
+
+		if( r - rLast > 180 )
+			r = r - 360
+		else if( r - rLast < -180 )
+			r = r + 360
+
+		let angular_momentum = r - rLast
+		/*
 		if( 180 < angular_momentum )
 			angular_momentum -= 360
 		if( angular_momentum < -180 )
 			angular_momentum += 360	
+		*/
+
 		this.dyn_data.angular_momentum = angular_momentum	
 
-		this.dyn_data.angular_momentum = angular_momentum//Math.max(-dyn_settings.speed_limit_rotate,
-			//Math.min( dyn_settings.speed_limit_rotate, angular_momentum))
-		
-		
 
 		// speed
 		this.dyn_data.t_speed_last = this.dyn_data.t_speed
@@ -1818,16 +1879,21 @@ class Transform
 		max_v = Transform.info_compute_values.r_speed_max
 		this.dyn_data.r_speed_normalized = (angular_momentum - min_v)/(max_v-min_v)
 		
+
+
 		// accelecation
-		
 		this.dyn_data.t_acceleration = this.dyn_data.t_speed - this.dyn_data.t_speed_last
 		this.dyn_data.r_acceleration = this.dyn_data.r_speed - this.dyn_data.r_speed_last
 		
 
+		//===========================================================
+		//========================================= MODIF LOCAL SPACE
+		//===========================================================
+
 		// speed local
 		let m_init = this.get_init()
 		let m_init_inv = m_init.getInverse()
-
+		
 		let m_local = m.getMult( m_init_inv )
 		let last_m_local = this.dyn_data.last_m.getMult( m_init_inv )
 
@@ -1837,6 +1903,7 @@ class Transform
 		
 		this.dyn_data_local.t_speed_last = this.dyn_data_local.t_speed 
 		this.dyn_data_local.t_speed = p_local.getSub(last_p_local)
+
 
 		// angular momentum local
 		let angular_momentum_local = m_local.getRotation() - last_m_local.getRotation()
@@ -1852,7 +1919,9 @@ class Transform
 		// acceleration  local
 		this.dyn_data_local.t_acceleration = this.dyn_data_local.t_speed.getSub(this.dyn_data_local.t_speed_last)
 		this.dyn_data_local.r_acceleration = this.dyn_data_local.r_speed - this.dyn_data_local.r_speed_last
+		
 
+		
 		// last m
 		this.dyn_data.last_m.set(m) 
 

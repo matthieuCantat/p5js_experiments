@@ -90,6 +90,7 @@ windmill_entrance["traps"] = {
     "rotate" : [
         { "t" : tA-d  , "v" : 270},       
         { "t" : tB  , "v" : 0 },  
+        { "t": tC+d, "v" : 0 }
     ]
 }
 

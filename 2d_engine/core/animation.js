@@ -165,6 +165,7 @@ class Animation
 
         this._last_matrices_locals = {}
         this.end_fn = end_fn
+        this.end_fn_executed = false
     }
 
     start_ending( { fade_out_seconds = 0 } )
@@ -177,9 +178,8 @@ class Animation
     update( t_override = null )
     {
 
-
-        let _t = 0
-        
+        // COMPUTE TIME
+        let _t = 0        
         if( this.time_input === true)
             _t = this.t
         if( t_override !== null )
@@ -189,28 +189,21 @@ class Animation
         _t =  Math.max(this.anim_data_baked['range'][0], _t ) 
         _t = _t- this.anim_data_baked['range'][0]
         
-
+        // COMPUTE TIME
         let valid_obj_names = []
         for( let obj_name in this.anim_data_baked['values'] )
         {
             let raw_values = this.anim_data_baked['values'][obj_name][_t]
 
-            if( raw_values === undefined )
+            if( raw_values === undefined )// no value anymore
                 continue
 
-            if( this.Game_engine.Objs[obj_name] === undefined )
+            if( this.Game_engine.Objs[obj_name] === undefined )// no value anymore
                 continue
 
             valid_obj_names.push(obj_name)
         }
         
-        if( valid_obj_names.length === 0 )
-        {
-            if( this.end_fn !== null )
-                this.end_fn()
-            
-        }
-
         
         for( let obj_name of valid_obj_names )
         {
@@ -333,6 +326,17 @@ class Animation
             this._last_matrices_locals[obj_name] = this.Game_engine.Objs[obj_name].trsf.get_local()
 
 
+        if( valid_obj_names.length === 0 )
+        {
+            if(( this.end_fn !== null )&&( this.end_fn_executed == false ))
+            {
+                this.end_fn()
+                this.end_fn_executed = true
+            }
+                
+            
+        }
+    
 
         return
     }
