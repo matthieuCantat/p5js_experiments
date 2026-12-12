@@ -613,7 +613,7 @@ scene_info.eventActions.push(
                                 traps.dyn_settings.enable = true
                                 //traps.trsf.dyn_data.angular_momentum = 0
                                 //traps.trsf.set_local_modif_rotationDeg(0)
-                                traps.trsf.dyn_data.last_m = traps.trsf.get_local_modif()
+                                //traps.trsf.dyn_data.last_m = traps.trsf.get_local_modif()
                             } 
                         } 
                     ); 

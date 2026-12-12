@@ -180,7 +180,8 @@ export class body
 									this.args.interaction_shapes,
 									parent_obj,
 									this,
-									this.transform_settings )
+									this.transform_settings,
+									this.name )
 
 		// INTERACTION
 		let interaction_settings_default = {
@@ -839,8 +840,10 @@ class Transform
 		arg_interaction_shapes_info = null,
 		obj_parent = null,
 	    body = null,
-		transform_settings = null)
+		transform_settings = null,
+		name = null)
 	{
+		this.name = name
 		this.body = body
 		this.obj_parent = obj_parent
 
@@ -1235,6 +1238,8 @@ class Transform
 		border_collision_info
 	)
 	{
+		
+
 		let transform_limit_space = ['init','parent'][0]
 		let dynamic_space = ['init','parent','world'][0]
 		
@@ -1821,6 +1826,7 @@ class Transform
 		else if( dynamic_space == 'world' )
 			m = this.get()
 
+		
 
 		if( this.dyn_data.last_m === null )
 			this.dyn_data.last_m = new Matrix2d(m)
@@ -1846,6 +1852,7 @@ class Transform
 		// GET ANGULAR MOMENTUM
 		let r = m.getRotation();
 		let rLast = this.dyn_data.last_m.getRotation();
+	
 
 		if( r - rLast > 180 )
 			r = r - 360
