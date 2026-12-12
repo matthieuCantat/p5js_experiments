@@ -575,7 +575,12 @@ scene_info.cns = [
 
 
 
- 
+
+/////////////////////////////////////////////////
+///////////////////////////// ENTRENCE ANIMATION
+/////////////////////////////////////////////////
+
+
 scene_info.eventActions.push( 
     {
         event : {
@@ -594,11 +599,12 @@ scene_info.eventActions.push(
                 in_args : [ 'root','traps' ],
                 fn : (obj,traps) => {
 
+                    // disable constraints and dyn
                     for( let cns of obj.Game_engine.Constraints.data )
                         cns.enable = false
-                    
                     traps.dyn_settings.enable = false
-                    //obj.Game_engine.Animation.end(  null,{ fade_out_seconds  : 20 } )
+                    
+                    
                     obj.Game_engine.Animation.start( 
                         `transform_anim`,
                         "windmill_entrance", 
@@ -606,14 +612,13 @@ scene_info.eventActions.push(
                           fade_in_seconds : 20, 
                           loop : true, 
                           end_fn : ()=>{ 
+
+                                // enable constraints and dyn
                                 for( let cns of obj.Game_engine.Constraints.data )
                                     cns.enable = true 
-                                
-                                // cancel dyn
                                 traps.dyn_settings.enable = true
-                                //traps.trsf.dyn_data.angular_momentum = 0
-                                //traps.trsf.set_local_modif_rotationDeg(0)
-                                //traps.trsf.dyn_data.last_m = traps.trsf.get_local_modif()
+                            
+
                             } 
                         } 
                     ); 
@@ -628,19 +633,22 @@ scene_info.eventActions.push(
  )
 
 
-/*
- scene_info.eventActions.push( 
+
+
+
+
+/////////////////////////////////////////////////
+///////////////////////////// MIDDLE BUTTON ANIMATION
+/////////////////////////////////////////////////
+
+
+scene_info.eventActions.push( 
     {
         event : {
             start : {
-                in_args : [ 'user_interaction_A' ],
+                in_args : [ 'round_center' ],
                 fn : (obj) => {
-                    let status = false
-                    if( 0.90 < obj.trsf.get_local_modif().getTranslateX() / -70  )
-                    {
-                        status = true
-                    }
-                    return status;
+                    return obj.Event.data['user']['touchDown'].status;
                 }
             },
             end : null,
@@ -649,20 +657,32 @@ scene_info.eventActions.push(
         action : {
             
             start : {
-                in_args : [ 'root' ],
-                fn : (obj) => {
-                    
+                in_args : [ 'root','traps' ],
+                fn : (obj,traps) => {
 
-                    let end_fn = ()=>{ 
-                        obj.Game_engine.Animation.start( 
-                        `transform_animB`,
-                        "windmill_entrance", 
-                        { volume : 1, fade_in_seconds : 20, loop : true, end_fn : ()=>{ for( let cns of obj.Game_engine.Constraints.data )cns.enable = true } } ); 
-                    }
+                    // disable constraints and dyn
+                    for( let cns of obj.Game_engine.Constraints.data )
+                        cns.enable = false
+                    traps.dyn_settings.enable = false
                     
-                    for( let cns of obj.Game_engine.Constraints.data )cns.enable = false
-                    obj.Game_engine.Animation.end(  null,{ fade_out_seconds  : 20 } )
-                    obj.Game_engine.Animation.start( `explode_anim`,"windmill_explode", { volume : 1, fade_in_seconds : 20, loop : true, end_fn : end_fn } ); //"sfx_wii_short_tick_02"
+                    
+                    obj.Game_engine.Animation.start( 
+                        `transform_anim`,
+                        "windmill_entrance", 
+                        { volume : 1, 
+                          fade_in_seconds : 20, 
+                          loop : true, 
+                          end_fn : ()=>{ 
+
+                                // enable constraints and dyn
+                                for( let cns of obj.Game_engine.Constraints.data )
+                                    cns.enable = true 
+                                traps.dyn_settings.enable = true
+                            
+
+                            } 
+                        } 
+                    ); 
                 },
                 duration : 1,
             },
@@ -672,4 +692,3 @@ scene_info.eventActions.push(
     },
    
  )
- */
