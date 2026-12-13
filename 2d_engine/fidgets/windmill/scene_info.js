@@ -659,11 +659,12 @@ scene_info.eventActions.push(
             start : {
                 in_args : [ 'root', 'traps' ],
                 fn : (obj,traps) => {
-
+                    /*
                     // disable constraints and dyn
                     for( let cns of obj.Game_engine.Constraints.data )
                         cns.enable = false
                     traps.dyn_settings.enable = false
+                    */
                     
                     
                     obj.Game_engine.Animation.start( 
@@ -673,12 +674,12 @@ scene_info.eventActions.push(
                           fade_in_seconds : 20, 
                           loop : true, 
                           end_fn : ()=>{ 
-
+                                /*
                                 // enable constraints and dyn
                                 for( let cns of obj.Game_engine.Constraints.data )
                                     cns.enable = true 
                                 traps.dyn_settings.enable = true
-                            
+                                */
 
                             } 
                         } 
