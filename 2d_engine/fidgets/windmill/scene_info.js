@@ -637,9 +637,9 @@ scene_info.eventActions.push(
 
 
 
-/////////////////////////////////////////////////
+///////////////////////////////////////////////////////
 ///////////////////////////// MIDDLE BUTTON ANIMATION
-/////////////////////////////////////////////////
+///////////////////////////////////////////////////////
 
 
 scene_info.eventActions.push( 
@@ -657,7 +657,7 @@ scene_info.eventActions.push(
         action : {
             
             start : {
-                in_args : [ 'root','traps' ],
+                in_args : [ 'root', 'traps' ],
                 fn : (obj,traps) => {
 
                     // disable constraints and dyn
@@ -668,7 +668,7 @@ scene_info.eventActions.push(
                     
                     obj.Game_engine.Animation.start( 
                         `transform_anim`,
-                        "windmill_entrance", 
+                        "windmill_glow", 
                         { volume : 1, 
                           fade_in_seconds : 20, 
                           loop : true, 

@@ -102,7 +102,7 @@ export class gameEngine {
         // background
         this.Render.queue_background.push( { 
             shape_type : 'uniform_background', 
-            color: COLORS_TO_RGB['grey'] } )
+            color: COLORS_TO_RGB['grey'].slice() } )
         
 
         // grid A
@@ -121,7 +121,7 @@ export class gameEngine {
                         {x:-x_abs, y: y_abs},
                         {x: x_abs, y: y_abs}
                     ], 
-                    stroke_color : COLORS_TO_RGB['black'], 
+                    stroke_color : COLORS_TO_RGB['black'].slice(), 
                     stroke_width : grid_thickness } )
                 this.Render.queue_background.push( { 
                     shape_type : 'line', 
@@ -129,7 +129,7 @@ export class gameEngine {
                         {x:-x_abs, y:-y_abs},
                         {x: x_abs, y:-y_abs}
                     ], 
-                    stroke_color : COLORS_TO_RGB['black'], 
+                    stroke_color : COLORS_TO_RGB['black'].slice(), 
                     stroke_width : grid_thickness } ) 
             }
 
@@ -146,7 +146,7 @@ export class gameEngine {
                         {x:x_abs, y:-y_abs},
                         {x:x_abs, y:y_abs}
                     ], 
-                    stroke_color : COLORS_TO_RGB['black'], 
+                    stroke_color : COLORS_TO_RGB['black'].slice(), 
                     stroke_width : grid_thickness } )
 
                 this.Render.queue_background.push( { 
@@ -155,7 +155,7 @@ export class gameEngine {
                         {x:-x_abs, y:-y_abs},
                         {x:-x_abs, y:y_abs}
                     ], 
-                    stroke_color : COLORS_TO_RGB['black'], 
+                    stroke_color : COLORS_TO_RGB['black'].slice(), 
                     stroke_width : grid_thickness } )                
             }
         }
@@ -177,7 +177,7 @@ export class gameEngine {
                         {x:-x_abs, y: y_abs},
                         {x: x_abs, y: y_abs}
                     ], 
-                    stroke_color : COLORS_TO_RGB['black'], 
+                    stroke_color : COLORS_TO_RGB['black'].slice(), 
                     stroke_width : grid_thickness } )
                 this.Render.queue_background.push( { 
                     shape_type : 'line', 
@@ -185,7 +185,7 @@ export class gameEngine {
                         {x:-x_abs, y:-y_abs},
                         {x: x_abs, y:-y_abs}
                     ], 
-                    stroke_color : COLORS_TO_RGB['black'], 
+                    stroke_color : COLORS_TO_RGB['black'].slice(), 
                     stroke_width : grid_thickness } ) 
             }
 
@@ -202,7 +202,7 @@ export class gameEngine {
                         {x:x_abs, y:-y_abs},
                         {x:x_abs, y:y_abs}
                     ], 
-                    stroke_color : COLORS_TO_RGB['black'], 
+                    stroke_color : COLORS_TO_RGB['black'].slice(), 
                     stroke_width : grid_thickness } )
 
                 this.Render.queue_background.push( { 
@@ -211,7 +211,7 @@ export class gameEngine {
                         {x:-x_abs, y:-y_abs},
                         {x:-x_abs, y:y_abs}
                     ], 
-                    stroke_color : COLORS_TO_RGB['black'], 
+                    stroke_color : COLORS_TO_RGB['black'].slice(), 
                     stroke_width : grid_thickness } )                
             }
         }
@@ -221,7 +221,7 @@ export class gameEngine {
         {
             let grid_thickness = 2
             let grid_incr = 100
-            let grid_color = COLORS_TO_RGB['lightgrey']
+            let grid_color = COLORS_TO_RGB['lightgrey'].slice()
             for( let i = 0 ; i < 100; i++ )
             {
                 let y_abs = grid_incr*i
@@ -262,38 +262,38 @@ export class gameEngine {
         this.Render.queue_background.push( { 
             shape_type : 'line', 
             points : [{x:-this.DESKTOP_HALF_DIMENTIONS[0],y:0},{x:this.DESKTOP_HALF_DIMENTIONS[0],y:0}], 
-            stroke_color : COLORS_TO_RGB['black'], 
+            stroke_color : COLORS_TO_RGB['black'].slice(), 
             stroke_width : 3 } )
 
         this.Render.queue_background.push( { 
             shape_type : 'line', 
             points : [{x:0,y:-this.DESKTOP_HALF_DIMENTIONS[1]},{x:0,y:this.DESKTOP_HALF_DIMENTIONS[1]}], 
-            stroke_color : COLORS_TO_RGB['black'], 
+            stroke_color : COLORS_TO_RGB['black'].slice(), 
             stroke_width : 3 } )
             
         //PHONE DIMS
         this.Render.queue_background.push( { 
             shape_type : 'line', 
             points : [{x:-this.DESKTOP_HALF_DIMENTIONS[0],y:-this.PHONE_HALF_DIMENTIONS[1]},{x:this.DESKTOP_HALF_DIMENTIONS[0],y:-this.PHONE_HALF_DIMENTIONS[1]}], 
-            stroke_color : COLORS_TO_RGB['red'], 
+            stroke_color : COLORS_TO_RGB['red'].slice(), 
             stroke_width : 3 } )                
 
         this.Render.queue_background.push( { 
             shape_type : 'line', 
             points : [{x:-this.DESKTOP_HALF_DIMENTIONS[0],y:this.PHONE_HALF_DIMENTIONS[1]},{x:this.DESKTOP_HALF_DIMENTIONS[0],y:this.PHONE_HALF_DIMENTIONS[1]}], 
-            stroke_color : COLORS_TO_RGB['red'], 
+            stroke_color : COLORS_TO_RGB['red'].slice(), 
             stroke_width : 3 } )         
 
         this.Render.queue_background.push( { 
             shape_type : 'line', 
             points : [{x:-this.PHONE_HALF_DIMENTIONS[0],y:-this.DESKTOP_HALF_DIMENTIONS[1]},{x:-this.PHONE_HALF_DIMENTIONS[0],y:this.DESKTOP_HALF_DIMENTIONS[1]}], 
-            stroke_color : COLORS_TO_RGB['red'], 
+            stroke_color : COLORS_TO_RGB['red'].slice(), 
             stroke_width : 3 } )       
 
         this.Render.queue_background.push( { 
             shape_type : 'line', 
             points : [{x:this.PHONE_HALF_DIMENTIONS[0],y:-this.DESKTOP_HALF_DIMENTIONS[1]},{x:this.PHONE_HALF_DIMENTIONS[0],y:this.DESKTOP_HALF_DIMENTIONS[1]}], 
-            stroke_color : COLORS_TO_RGB['red'], 
+            stroke_color : COLORS_TO_RGB['red'].slice(), 
             stroke_width : 3 } ) 
         
         
@@ -412,6 +412,7 @@ export class gameEngine {
                     let Body = this.event_effects[event].effects[i].foreground_objs[j]
                     
                     this.Render.queue.push( {
+                        name : Body.name,
                         shape_type : Body.shape_type,      
                         m : Body.m, 
                         color : Body.color,

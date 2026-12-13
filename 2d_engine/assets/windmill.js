@@ -85,7 +85,7 @@ var shapes = {
                 m_local : [0, 0, 0, 18, 18],
                 color: "yellow",
                 type : 'circle',
-                stroke_color: "black",
+                stroke_color: [0, 0, 0],
                 stroke_width: 1,
             }
         ],
@@ -156,7 +156,7 @@ for( let n of obj_names_rectangles )
                 m_local : [0, 0, 0, 8, 40],
                 color: "white",
                 type : 'rectangle',
-                stroke_color: "black",
+                stroke_color: [0, 0, 0],
                 stroke_width: 1,    
             }
         ]

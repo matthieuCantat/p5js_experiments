@@ -5,7 +5,7 @@ export var windmill_transformation = {
     {
         "in_tan" : { "orient" : "linear", "length" : "auto5"},
         "out_tan" : { "orient" : "linear", "length" : "auto5"},
-        "loop" : 35,
+        "loop" : 1,
         "loop_mode" : "pingpong",// loop pingpong
         "loop_range_mode" : "obj",//"attr"
         "offset":20,

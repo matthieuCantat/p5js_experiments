@@ -216,7 +216,7 @@ export function getRGB(color)
     if( color.startsWith('rgb('))
         rgb = color.match(/\d+/g).map(Number);
     else
-        rgb = COLORS_TO_RGB[color]
+        rgb = COLORS_TO_RGB[color].slice()
 
     return rgb
 }

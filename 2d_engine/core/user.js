@@ -88,8 +88,8 @@ export class User
 			draw_queue.push({
 				shape_type : 'circle',  
 				m : new Matrix2d().setTranslation(this.Coords.pPressed).setScale(size_animated), 
-				color : COLORS_TO_RGB['red'],
-				stroke_color : COLORS_TO_RGB['black'], 
+				color : COLORS_TO_RGB['red'].slice(),
+				stroke_color : COLORS_TO_RGB['black'].slice(), 
 				strokes_width : 5,            
 			})
 		}
@@ -124,8 +124,8 @@ export class User
 			draw_queue.push({
 				shape_type : 'circle',  
                 m : new Matrix2d().setTranslation(this.Coords.p).setScale(10), 
-                color : COLORS_TO_RGB['red'],
-                stroke_color : COLORS_TO_RGB['black'], 
+                color : COLORS_TO_RGB['red'].slice(),
+                stroke_color : COLORS_TO_RGB['black'].slice(), 
 				strokes_width : 5,            
             } )
 

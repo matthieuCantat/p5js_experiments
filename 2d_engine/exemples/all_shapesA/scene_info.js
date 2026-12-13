@@ -68,7 +68,7 @@ for( let j = 0; j <scales.length; j++)
         shapes : [
             {
                 m :[ pStartCol.x, pStartCol.y, 0, scales[j].x, scales[j].y], 
-                //color : COLORS_TO_RGB['red'],
+                //color : COLORS_TO_RGB['red'].slice(),
                 stroke_color : 'red',
                 type : 'line',
                 points : curve_points,

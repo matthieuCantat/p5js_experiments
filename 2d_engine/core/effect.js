@@ -453,7 +453,7 @@ class glow extends effect_brick
         // TIME
         this.update_count = this.Effect.update_count - this.settings.start 
 
-        let background_color = COLORS_TO_RGB['grey']
+        let background_color = COLORS_TO_RGB['grey'].slice()
 
         let body_color = null
         if( this.settings.color === null )

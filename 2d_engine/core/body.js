@@ -35,7 +35,7 @@ export class body
 	}
 
 
-	HIGHLIGHT_STROKE_COLOR = COLORS_TO_RGB["yellow"]
+	HIGHLIGHT_STROKE_COLOR = COLORS_TO_RGB["yellow"].slice()
 	HIGHLIGHT_STROKE_WIDTH = 5
 	
 	constructor(
@@ -135,16 +135,10 @@ export class body
 		this.shapes_dynamic_data = []
 		for( let shape_info of this.args.shapes )
 		{
-			let shape_color = shape_info.color
-
-			if(typeof shape_color === 'string' || shape_color instanceof String)
-				shape_color = COLORS_TO_RGB[shape_color]
-			
-			let stroke_color = shape_info.stroke_color
-			if(typeof stroke_color === 'string' || stroke_color instanceof String)
-				stroke_color = COLORS_TO_RGB[stroke_color]
-			
-			
+			let shape_color = args_get_color( shape_info.color )	
+			let stroke_color = args_get_color( shape_info.stroke_color )
+				
+				
 			this.shapes_dynamic_data.push(
 				{
 					color : shape_color,
@@ -499,7 +493,7 @@ export class body
 		//	axe_cns_info = this.update_matrix_axe_cns()
 		
 		
-
+		
 		let is_selected = this.isSelected()
 		if( this.highlight_when_selected )
 		{
@@ -512,13 +506,15 @@ export class body
 				}
 				else
 				{
-					this.shapes_dynamic_data[i].stroke_color = COLORS_TO_RGB[this.args.shapes[i].stroke_color]
+					this.shapes_dynamic_data[i].stroke_color = args_get_color( this.args.shapes[i].stroke_color )
 					this.shapes_dynamic_data[i].stroke_width = this.args.shapes[i].stroke_width	
 				}
 				
 			}
 					
 		}
+			
+			
 	
 
 	}
@@ -584,7 +580,7 @@ export class body
 
 	get_render_infos_interaction_shape_debug()
 	{
-		var color = COLORS_TO_RGB['black']
+		var color = COLORS_TO_RGB['black'].slice()
 		if( 0 < this.args.shapes.length )
 			color = this.shapes_dynamic_data[0].color
 
@@ -632,22 +628,22 @@ export class body
 		return [ {
 			shape_type : 'circle',      
 			m : m, 
-			color : COLORS_TO_RGB['black'],
-			stroke_color : COLORS_TO_RGB['black'], 
+			color : COLORS_TO_RGB['black'].slice(),
+			stroke_color : COLORS_TO_RGB['black'].slice(), 
 			stroke_width : STROKE_THICKENESS,        
 		},
 		{
 			shape_type : 'rectangle',      
 			m : mAxeX, 
-			color : COLORS_TO_RGB['red'],
-			stroke_color : COLORS_TO_RGB['black'], 
+			color : COLORS_TO_RGB['red'].slice(),
+			stroke_color : COLORS_TO_RGB['black'].slice(), 
 			stroke_width : STROKE_THICKENESS,        
 		},
 		{
 			shape_type : 'rectangle',      
 			m : mAxeY, 
-			color : COLORS_TO_RGB['green'],
-			stroke_color : COLORS_TO_RGB['black'], 
+			color : COLORS_TO_RGB['green'].slice(),
+			stroke_color : COLORS_TO_RGB['black'].slice(), 
 			stroke_width : STROKE_THICKENESS,        
 		},	
 	]		
@@ -694,11 +690,10 @@ export class body
 					this.args.shapes[i].points = values
 				}			
 			}
-				
-			
-			
+
 			draw_info.push(
 				{
+					name : this.name,
 					shape_type : this.args.shapes[i].type,      
 					m : shapes_matrices[i], 
 					text: this.args.shapes[i].text,
@@ -734,29 +729,29 @@ export class body
 		render_infos.push({
 			shape_type : 'circle',  
 			m : new Matrix2d().setTranslation(pUserFirstGrab).setScale(5), 
-			color : COLORS_TO_RGB['yellow'],
-			stroke_color : COLORS_TO_RGB['black'], 
+			color : COLORS_TO_RGB['yellow'].slice(),
+			stroke_color : COLORS_TO_RGB['black'].slice(), 
 			strokes_width : 5,            
 		} )
 		
 		render_infos.push({
 			shape_type : 'circle',  
 			m : new Matrix2d().setTranslation(pCenter).setScale(5), 
-			color : COLORS_TO_RGB['yellow'],
-			stroke_color : COLORS_TO_RGB['black'], 
+			color : COLORS_TO_RGB['yellow'].slice(),
+			stroke_color : COLORS_TO_RGB['black'].slice(), 
 			strokes_width : 5,            
 		} )
 		
 		render_infos.push({
 			shape_type : 'line',
 			points : [pUserFirstGrab, pCenter] , 
-			stroke_color : COLORS_TO_RGB['yellow'], 
+			stroke_color : COLORS_TO_RGB['yellow'].slice(), 
 			lineWidth : 2 })
 
 		render_infos.push({
 			shape_type : 'line',
 			points : [pUserFirstGrab, pUser] , 
-			stroke_color : COLORS_TO_RGB['red'], 
+			stroke_color : COLORS_TO_RGB['red'].slice(), 
 			lineWidth : 2 })
 		
 		return render_infos
@@ -2249,4 +2244,17 @@ class Event{
 	}
 
 
+}
+
+
+function args_get_color(color)
+{
+	let stroke_color = null
+	if( (color !== null)&&( color !== undefined ))
+	{
+		stroke_color = color
+		if(typeof stroke_color === 'string' || stroke_color instanceof String)
+			stroke_color = COLORS_TO_RGB[color].slice()
+	}
+	return stroke_color
 }

@@ -7,6 +7,7 @@ import { windmill_idle } from '../animations/windmill_idle.js';
 import { windmill_transformation } from '../animations/windmill_transformation.js';
 import { windmill_entrance } from '../animations/windmill_entrance.js';
 import { windmill_explode } from '../animations/windmill_explode.js';
+import { windmill_glow } from '../animations/windmill_glow.js';
 import { body_jump_happy } from '../animations/body_jump_happy.js';
 
 
@@ -37,6 +38,7 @@ async function load_animation() {
         "windmill_transformation": windmill_transformation,
         "windmill_entrance" : windmill_entrance,
         "windmill_explode" : windmill_explode,
+        "windmill_glow" : windmill_glow,
     }
     /*
     // USE FETCH TO LOAD ANIMATION DATA FROM JSON FILES
@@ -256,7 +258,9 @@ class Animation
             {
                 this.Game_engine.Objs[obj_name].shapes_dynamic_data[0].stroke_width = raw_values.strokeSize           
             }             
+                
         }
+            
         
        
         this.t += 1

@@ -113,7 +113,6 @@ export class Render
     {
         let draw_args = { color: null, stroke_color: null, stroke_width: 0, ...in_draw_args }
 
-
         if(in_draw_args.visibility == false)
             return false
 
@@ -125,7 +124,10 @@ export class Render
         
         if( draw_args.stroke_color != null )
             ctx.strokeStyle = `rgb(${draw_args.stroke_color[0]},${draw_args.stroke_color[1]},${draw_args.stroke_color[2]})`//draw_args.color
-                    
+        else
+            ctx.strokeStyle = `rgb(0,0,0)`
+        
+        
         ctx.lineWidth = draw_args.stroke_width
 
 
@@ -153,6 +155,8 @@ export class Render
 
         //ctx.resetTransform();	
         ctx.restore();// restore drawing style
+        
+        
         
     }
 
