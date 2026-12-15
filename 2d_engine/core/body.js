@@ -2018,12 +2018,13 @@ class Event{
 		this.data.obj['limit_hit_r-']  = { status:false, count:0, history:[]  }// select and pause	
 				
 	}
-
-	update_from_user( Game_engine )
+	
+	update_from_user()
 	{
 		for( let event of this.user_event_names )
-			this.data.user[event].status = Game_engine.User.Event.data[this.event_type][event].status
+			this.data.user[event].status = this.Game_engine.User.Event.data[this.event_type][event].status
 	}
+	
 	
 	clear()
 	{
@@ -2054,6 +2055,7 @@ class Event{
 		if( this.is_selected() )
 		{
 
+			this.update_from_user()
 
 			/////////////////////////////////////////////////////////////
 			// OTHER
@@ -2095,6 +2097,7 @@ class Event{
 		}
 		else
 		{
+			this.clear()
 
 			/////////////////////////////////////////////////////////////
 			// NOT SELECTED

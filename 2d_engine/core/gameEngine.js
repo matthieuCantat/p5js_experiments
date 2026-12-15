@@ -308,7 +308,7 @@ export class gameEngine {
 
         //	INTERACTION
         this.User.update()
-        this.User.objs_update_events_info( this )
+        //this.User.objs_update_events_info( this )
 
         for( let elem in this.Objs )
             this.Objs[elem].update()

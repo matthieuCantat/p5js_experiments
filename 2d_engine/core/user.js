@@ -352,7 +352,7 @@ export class User
 
 
 
-		
+	/*
 	objs_update_events_info( Game_engine )
 	{
 		let Objs = Game_engine.Objs
@@ -360,13 +360,11 @@ export class User
 
 		// UPDATE EVENTS INFO
 		
-		var no_selection = true
 		for( let n in Objs )
 		{
 			if( this.Selection.is_selected( Objs[n] ) )
 			{
 				Objs[n].Event.update_from_user(Game_engine)
-				no_selection = false
 			}
 			
 			Objs[n].Event.clear()
@@ -376,7 +374,7 @@ export class User
 
 		return true
 	}
-
+	*/
 }
 
 
