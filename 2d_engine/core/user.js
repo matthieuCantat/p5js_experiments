@@ -1295,7 +1295,7 @@ class Selection
 		
 	is_selected( obj )
 	{
-		return ( ( this.obj == obj )||( this.obj_last_eval == obj ))
+		return this.obj == obj//( ( this.obj == obj )||( this.obj_last_eval == obj ))
 	}
 	
 	get_selectable_objs_names( Game_engine )
