@@ -1,6 +1,7 @@
 
 import { get_windmill_objs } from "../../assets/windmill.js";
 import { draw_anim_curve } from '../../template/scene_info_objs_utils.js'
+import Matrix2d from "../../utils/matrix2d.js";
 
 
 export var scene_info = {
@@ -730,14 +731,14 @@ scene_info.eventActions.push(
         action : {
             
             start : {
-                in_args : [ 'root', 'traps' ],
-                fn : (obj,traps) => {
-                    /*
+                in_args : [ 'root', 'traps', 'user_interaction_A'  ],
+                fn : (obj,traps,user_interaction_A) => {
+                    
                     // disable constraints and dyn
                     for( let cns of obj.Game_engine.Constraints.data )
                         cns.enable = false
                     traps.dyn_settings.enable = false
-                    */
+                    
                     
                     
                     obj.Game_engine.Animation.start( 
@@ -747,12 +748,31 @@ scene_info.eventActions.push(
                           fade_in_seconds : 20, 
                           loop : true, 
                           end_fn : ()=>{ 
-                                /*
-                                // enable constraints and dyn
-                                for( let cns of obj.Game_engine.Constraints.data )
-                                    cns.enable = true 
-                                traps.dyn_settings.enable = true
-                                */
+                                
+
+
+                                obj.Game_engine.Animation.start( 
+                                    `transform_anim`,
+                                    "windmill_entrance", 
+                                    { volume : 1, 
+                                    fade_in_seconds : 20, 
+                                    loop : true, 
+                                    end_fn : ()=>{ 
+            
+                                            // enable constraints and dyn
+                                            for( let cns of obj.Game_engine.Constraints.data )
+                                                cns.enable = true 
+                                            traps.dyn_settings.enable = true
+                                        
+                                            user_interaction_A.END_ANIM = false
+
+                                            user_interaction_A.trsf.set_local( new Matrix2d([0, 70, 0, 1, 1]) )
+            
+                                        } 
+                                    } 
+                                ); 
+
+
 
                             } 
                         } 
