@@ -191,6 +191,12 @@ export class body
 
 		let _interaction_settings = {...interaction_settings_default, ...in_options.interaction_settings}
 
+		
+		this.interaction = new Interaction( 
+			this, 
+			this.Game_engine, 
+			_interaction_settings )
+
 		// DYN
 		let dyn_settings_default = {
 			'enable':false,
@@ -236,14 +242,8 @@ export class body
 		}
 		
 
-		this.interaction = {
-			settings : _interaction_settings,
-			vCenter_to_userFirstGrab_mLocal : null,
-			pUser : this.Game_engine.User.Coords.p,
-			vOffset : null,	
-			isActive : logic => { return (this.interaction.vCenter_to_userFirstGrab_mLocal !== null) },
-			isLastActive : false,
-		}
+		
+		
 
 		/////////////////////////////////////////////////////////
 		///////////////////////////////////////////////////////// EFFECTS
@@ -526,84 +526,9 @@ export class body
 
 	isSelected()
 	{
-		return this.interaction.vCenter_to_userFirstGrab_mLocal != null
+		return this.interaction.isActive()
 	}
 
-	cleanUserInteractionInfo()
-	{
-		this.interaction.vCenter_to_userFirstGrab_mLocal = null
-	}
-
-	setUserFirstInteractionInfo( pUser, pUserPressed )
-	{			
-		if( this.isPointInside(pUser) == false)
-			return false
-
-		if( this.interaction.vCenter_to_userFirstGrab_mLocal != null)
-			return false
-
-		
-		
-		// vOffset
-		let m = this.trsf.get()
-		let pCenter= m.get_row(2)
-		let vCenter_to_pPressed = pUserPressed.getSub( pCenter )
-		this.interaction.vCenter_to_userFirstGrab_mLocal = vCenter_to_pPressed.getMult(m.getInverse(), true)	
-		
-		// Update isLastActive for all objects in the game engine
-		for( let n in this.Game_engine.Objs )
-			this.Game_engine.Objs[n].interaction.isLastActive = false
-		this.interaction.isLastActive = true
-
-		return true		
-	}
-
-	isPointInside(point)
-	{
-		
-		var shapes_matrices = this.trsf.get_interaction_shapes()
-		for( let i = 0; i < shapes_matrices.length; i++ )
-		{
-			let mShape = shapes_matrices[i]
-			let s = this.interaction.settings.scale_selection_shape;
-			mShape = mShape.scale(s,s);
-
-			let shape_type = this.args.interaction_shapes[i].type
-
-			let is_inside = this.isPointInsideFactory[shape_type](point, mShape);
-			if( is_inside )
-				return true
-		}
-
-		return false
-	}
-
-	get_render_infos_interaction_shape_debug()
-	{
-		var color = COLORS_TO_RGB['black'].slice()
-		if( 0 < this.args.shapes.length )
-			color = this.shapes_dynamic_data[0].color
-
-		let draw_info = []
-		if( this.debug.shape_interaction_visibility )
-		{
-			var shapes_matrices = this.trsf.get_interaction_shapes()
-			for( let i = 0; i < shapes_matrices.length; i++ )
-			{
-				draw_info.push(
-					{
-						shape_type : this.args.interaction_shapes[i].type,      
-						m : shapes_matrices[i], 
-						color : null,
-						stroke_color : color, 
-						stroke_width : 1,   	
-					}
-				)
-			}
-		}
-
-		return draw_info
-	}
 
 
 	get_render_infos_matrix_debug()
@@ -757,6 +682,35 @@ export class body
 		return render_infos
 	}
 
+
+	get_render_infos_interaction_shape_debug()
+	{
+		var color = COLORS_TO_RGB['black'].slice()
+		if( 0 < this.args.shapes.length )
+			color = this.shapes_dynamic_data[0].color
+
+		let draw_info = []
+		if( this.debug.shape_interaction_visibility )
+		{
+			var shapes_matrices = this.trsf.get_interaction_shapes()
+			for( let i = 0; i < shapes_matrices.length; i++ )
+			{
+				draw_info.push(
+					{
+						shape_type : this.args.interaction_shapes[i].type,      
+						m : shapes_matrices[i], 
+						color : null,
+						stroke_color : color, 
+						stroke_width : 1,   	
+					}
+				)
+			}
+		}
+
+		return draw_info
+	}	
+	
+
 }
 
 /*
@@ -787,6 +741,150 @@ class Effect
 }
 */
 
+class Interaction
+{
+	constructor( body, Game_engine, interaction_settings )
+	{
+		this.body = body
+		this.Game_engine = Game_engine
+
+		this.settings = interaction_settings
+
+
+		this.vCenter_to_userFirstGrab_mLocal = null
+		this.vCenter_to_userFirstGrab_mLocal_start = null
+		this.pUser = this.Game_engine.User.Coords.p
+		this.isLastActive = false	
+	}
+
+	get_attach_point( use_start = false )
+	{
+		// BODY INFO
+		let mBodyWorld = this.body.trsf.get()
+		let pBodyWorld = this.body.trsf.get().get_row(2)
+
+		// GET ATTACHMENT POINT
+		let vCenter_to_userFirstGrab_mLocal = null
+		if( use_start )
+			this.body.interaction.vCenter_to_userFirstGrab_mLocal_start
+		else
+			this.body.interaction.vCenter_to_userFirstGrab_mLocal
+		if( vCenter_to_userFirstGrab_mLocal === null )
+			return 0
+		let vCenter_to_userFirstGrab = vCenter_to_userFirstGrab_mLocal.getMult(mBodyWorld, true)
+		let pAttach = vCenter_to_userFirstGrab.getAdd(pBodyWorld)
+				
+		return pAttach
+	}
+
+	get_pull_vector( pivot_mode = 'body_attach' ) // 'body_center' 'body_attach' 'body_shape_center'
+	{
+		let p = null
+		if( pivot_mode === 'body_center' )
+			p = this.body.trsf.get().get_row(2)
+		else if( pivot_mode === 'body_attach' )
+			p = this.get_attach_point()
+		else if( pivot_mode === 'body_attach_start' )
+			p = this.get_attach_point( true)		
+		else if( pivot_mode === 'body_shape_center' )
+			p = this.body.trsf.get_shapes()[0].get_row(2)
+		else
+			p = this.get_attach_point()
+
+		return this.pUser.getSub( p )
+	}
+
+	
+	get_user_Grab_collide_offset( ) // 'body_center' 'body_attach' 'body_shape_center'
+	{
+		let v_start = this.body.interaction.vCenter_to_userFirstGrab_mLocal_start
+		let v = this.body.interaction.vCenter_to_userFirstGrab_mLocal
+
+		return v.getSub( v_start )
+	}
+
+	isActive()
+	{
+		return this.vCenter_to_userFirstGrab_mLocal !== null
+	}
+
+	clean()
+	{
+		this.vCenter_to_userFirstGrab_mLocal = null
+		this.vCenter_to_userFirstGrab_mLocal_start = null
+	}
+
+	set( pUser, pUserPressed )
+	{			
+		if( this.isPointInside(pUser) == false)
+			return false
+
+		if( this.vCenter_to_userFirstGrab_mLocal != null)
+			return false
+
+		
+		
+		// vOffset
+		let m = this.body.trsf.get()
+		let pCenter= m.get_row(2)
+		let vCenter_to_pPressed = pUserPressed.getSub( pCenter )
+		this.vCenter_to_userFirstGrab_mLocal = vCenter_to_pPressed.getMult(m.getInverse(), true)	
+		this.vCenter_to_userFirstGrab_mLocal_start = new Vector2d(this.vCenter_to_userFirstGrab_mLocal)
+
+		// Update isLastActive for all objects in the game engine
+		for( let n in this.Game_engine.Objs )
+			this.Game_engine.Objs[n].isLastActive = false
+		this.isLastActive = true
+
+		return true		
+	}
+
+	isPointInside(point)
+	{
+		
+		var shapes_matrices = this.body.trsf.get_interaction_shapes()
+		for( let i = 0; i < shapes_matrices.length; i++ )
+		{
+			let mShape = shapes_matrices[i]
+			let s = this.settings.scale_selection_shape;
+			mShape = mShape.scale(s,s);
+
+			let shape_type = this.body.args.interaction_shapes[i].type
+
+			let is_inside = this.body.isPointInsideFactory[shape_type](point, mShape);
+			if( is_inside )
+				return true
+		}
+
+		return false
+	}
+
+	update_user_Grab_orient( r_delta )
+	{
+		if( 0.01 < r_delta )
+		{
+			let _v = this.vCenter_to_userFirstGrab_mLocal
+			_v.rotate(-r_delta)
+
+			this.vCenter_to_userFirstGrab_mLocal = _v
+		}
+	}
+
+	update_user_Grab_length( v_transform_delta_local )
+	{
+		if( 0.01 < v_transform_delta_local.mag() )
+		{
+			let _v = this.vCenter_to_userFirstGrab_mLocal
+			let _l = _v.mag()
+			_v.normalize() 
+
+			let l_transform_delta_proj = v_transform_delta_local.dot(_v)
+			
+			_v.mult( Math.max(_l + l_transform_delta_proj,0.01))
+			this.vCenter_to_userFirstGrab_mLocal = _v
+		}	
+	}
+}
 
 class User
 {
@@ -1661,55 +1759,34 @@ class Transform
 				// m_local p_local are local compare m_local
 
 				// CONVERTION...
-				let p_local_mOut = null
-				let p_local_mOut_new = null
+			
+				let p_before_collide = null
+				let p_after_collide = null
 				if( transform_limit_space === 'init' )
 				{
 					let m_init = this.get_init()
-					let p_world = p_local.getMult( m_init )
-					let p_world_new = p_local_new.getMult( m_init )
-
-					let m_out_inv = this.get().getInverse()
-					p_local_mOut = p_world.getMult(m_out_inv)
-					p_local_mOut_new = p_world_new.getMult(m_out_inv)
+					p_before_collide = p_local.getMult( m_init )
+					p_after_collide = p_local_new.getMult( m_init )
 				}
 				else if( transform_limit_space === 'parent' )
 				{
 					let m_parent = this.get_parent()
-					let p_world = p_local.getMult( m_parent )
-					let p_world_new = p_local_new.getMult( m_parent )
-
-					let m_out_inv = this.get().getInverse()
-					p_local_mOut = p_world.getMult(m_out_inv)
-					p_local_mOut_new = p_world_new.getMult(m_out_inv)					
+					p_before_collide = p_local.getMult( m_parent )
+					p_after_collide = p_local_new.getMult( m_parent )			
 				}
 
+				
 
+				let m_out_inv = this.get().getInverse()
+				let p_local_mOut = p_before_collide.getMult(m_out_inv)
+				let p_local_mOut_new = p_after_collide.getMult(m_out_inv)	
 
-				let v_transform_delta_local = p_local_mOut.getSub(p_local_mOut_new)
+				let v_transform_delta_local = p_local_mOut.getSub(p_local_mOut_new)					
 
-				if( 0.01 < v_transform_delta_local.mag() )
-				{
-					let _v = Interaction.vCenter_to_userFirstGrab_mLocal
-					let _l = _v.mag()
-					_v.normalize() 
+				Interaction.update_user_Grab_length( v_transform_delta_local )
 
-					let l_transform_delta_proj = v_transform_delta_local.dot(_v)
-					
-					_v.mult( Math.max(_l + l_transform_delta_proj,0.01))
-					Interaction.vCenter_to_userFirstGrab_mLocal = _v
-				}
-					
 			}
 			
-			
-			/*
-			let _m = m_local.getMult(m_ref) 
-
-			let _p = _m.get_row(2)
-			m.setRow( 2, _p)
-			//m = _m
-			*/
 		}
 		
 		
@@ -1791,13 +1868,8 @@ class Transform
 			if(( Interaction !== null)&&( Transform.UPDATE_USER_GRAB_WHEN_COLLIDE ))
 			{
 				let r_delta = r - r_clamped
-				if( 0.01 < r_delta )
-				{
-					let _v = Interaction.vCenter_to_userFirstGrab_mLocal
-					_v.rotate(-r_delta)
-
-					Interaction.vCenter_to_userFirstGrab_mLocal = _v
-				}
+				Interaction.update_user_Grab_orient( r_delta )
+				
 					
 			}
 
@@ -2261,3 +2333,4 @@ function args_get_color(color)
 	}
 	return stroke_color
 }
+

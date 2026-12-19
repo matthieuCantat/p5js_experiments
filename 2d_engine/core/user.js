@@ -1345,18 +1345,18 @@ class Selection
 		if( State.isInteracting == false )
 		{			
 			for( let n in Game_engine.Objs )
-				Game_engine.Objs[n].interaction.vCenter_to_userFirstGrab_mLocal = null
+				Game_engine.Objs[n].interaction.clean()
 			return false
 		}
 		
 		if(State.isPressed)
 		{
 			for( let n of selectable_objs_names )
-				Game_engine.Objs[n].cleanUserInteractionInfo()
+				Game_engine.Objs[n].interaction.clean()
 				
 			for( let n of selectable_objs_names.reverse() )
 			{
-				let isInteracting = Game_engine.Objs[n].setUserFirstInteractionInfo( Coords.p, Coords.pPressed )
+				let isInteracting = Game_engine.Objs[n].interaction.set( Coords.p, Coords.pPressed )
 				if( isInteracting )
 					break	
 			}
@@ -1371,7 +1371,7 @@ class Selection
 	get_selected_obj(Game_engine)
 	{
 		for( let n in Game_engine.Objs )
-			if( Game_engine.Objs[n].interaction.vCenter_to_userFirstGrab_mLocal != null)
+			if( Game_engine.Objs[n].interaction.isActive() )
 				return Game_engine.Objs[n]
 		return null		
 	}

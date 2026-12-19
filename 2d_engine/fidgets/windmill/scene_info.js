@@ -44,6 +44,7 @@ scene_info.cns = [
     expression : ` TX < ${AFTER_0}  ? [0,270] : [270,270]`,// isBefore
     out : [ 'user_interaction_A', 'trsf.transform_limit_args.rotate_limits' ],
 },
+/*
 {
     mode: 'expression',
     TX : [ 'user_interaction_A', 'trsf.get_local_modif().getTranslateX()', ' x / -70 ' ],
@@ -51,6 +52,18 @@ scene_info.cns = [
     condition : '( ROT_AFTER_HALF )&&( 0.5 < TX )',
     expression : ` TX < ${BEFORE_1}   ? [270,270] : [270,359]`,// isBefore
     out : [ 'user_interaction_A', 'trsf.transform_limit_args.rotate_limits' ],
+},
+*/
+
+{
+    mode: 'expression',
+    TX : [ 'user_interaction_A', 'trsf.get_local_modif().getTranslateX()', ' x / -70 ' ],
+    ROT_AFTER_HALF : [ 'user_interaction_A', 'trsf.get_local_modif().getRotation()', ' x / 270 ' ],
+    IS_SELECTED : [ 'user_interaction_A', 'interaction.isActive()' ],
+    L_USER_GRAB : [ 'user_interaction_A', 'interaction.get_user_Grab_collide_offset().mag()' ],
+    condition : '( ROT_AFTER_HALF )&&( 0.9 < TX )&&( IS_SELECTED )&&( 120 < L_USER_GRAB )',
+    expression : ` true `,// isBefore
+    out : [ 'user_interaction_A', 'END_ANIM' ],
 },
 
 
@@ -693,3 +706,65 @@ scene_info.eventActions.push(
     },
    
  )
+
+
+
+
+///////////////////////////////////////////////////////
+///////////////////////////// MIDDLE BUTTON ANIMATION
+///////////////////////////////////////////////////////
+
+
+scene_info.eventActions.push( 
+    {
+        event : {
+            start : {
+                in_args : [ 'user_interaction_A' ],
+                fn : (obj) => {
+                    return obj.END_ANIM;
+                }
+            },
+            end : null,
+            max_duration : 1,
+        },
+        action : {
+            
+            start : {
+                in_args : [ 'root', 'traps' ],
+                fn : (obj,traps) => {
+                    /*
+                    // disable constraints and dyn
+                    for( let cns of obj.Game_engine.Constraints.data )
+                        cns.enable = false
+                    traps.dyn_settings.enable = false
+                    */
+                    
+                    
+                    obj.Game_engine.Animation.start( 
+                        `explode_anim`,
+                        "windmill_explode", 
+                        { volume : 1, 
+                          fade_in_seconds : 20, 
+                          loop : true, 
+                          end_fn : ()=>{ 
+                                /*
+                                // enable constraints and dyn
+                                for( let cns of obj.Game_engine.Constraints.data )
+                                    cns.enable = true 
+                                traps.dyn_settings.enable = true
+                                */
+
+                            } 
+                        } 
+                    ); 
+                },
+                duration : 1,
+            },
+            end : {}
+        },
+
+    },
+   
+ )
+
+ 
