@@ -8,7 +8,7 @@ export var windmill_explode = {
         "loop" : 0,
         "loop_mode" : "pingpong",// loop pingpong
         "loop_range_mode" : "obj",//"attr"
-        "offset":20,
+        "offset":1,
     },
 }
 
@@ -242,9 +242,9 @@ for( let i = 0 ; i < obj_names_rectangles.length ; i++ )
 //////////////////////////////////////// SECOND PHASE
 /////////////////////////////////////////////////////
 
-let tD = 20
-let tE = 50
-let tF = 150
+let tD = 15
+let tE = 30
+let tF = 50
 
 
 
@@ -252,11 +252,11 @@ windmill_explode["round_center"]["translateY"] = []
 windmill_explode["round_center"]["translateY"].push({ "t" : tD       , "v" : 0   })
 windmill_explode["round_center"]["translateY"].push({ "t" : tD+dA*1  , "v" : -10  , "out_tan" : { "orient" : 90    , "length" : "auto8"} })
 windmill_explode["round_center"]["translateY"].push({ "t" : tE       , "v" : 300   })
-windmill_explode["round_center"]["translateY"].push({ "t" : tF       , "v" : -1200  })
+windmill_explode["round_center"]["translateY"].push({ "t" : tF       , "v" : -500  })
 
 windmill_explode["round_center"]["rotate"] = []
 windmill_explode["round_center"]["rotate"].push({ "t" : tD     , "v" : 0 })
-windmill_explode["round_center"]["rotate"].push({ "t" : tF     , "v" : 2000 })
+windmill_explode["round_center"]["rotate"].push({ "t" : tF     , "v" : 500 })
 
 for( let n of obj_names_trap )
 {
@@ -266,7 +266,7 @@ for( let n of obj_names_trap )
 
 
     windmill_explode[n]["rotate"].push({ "t" : tD     , "v" : 45 })
-    windmill_explode[n]["rotate"].push({ "t" : tF     , "v" : 2000 })
+    windmill_explode[n]["rotate"].push({ "t" : tF     , "v" : 500 })
       
 }
 

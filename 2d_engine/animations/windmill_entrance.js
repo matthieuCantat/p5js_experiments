@@ -8,16 +8,17 @@ export var windmill_entrance = {
         "loop" : 0,
         "loop_mode" : "pingpong",// loop pingpong
         "loop_range_mode" : "obj",//"attr"
-        "offset":20,
+        "offset":1,
     },
 }
 
 let d = 10
+let dB = 0
 
-let tTop = 25
-let tA = 50 
-let tB = 70
-let tC = 90
+let tTop = 15
+let tA = 35 
+let tB = 50
+let tC = 55
 
 
 windmill_entrance['root'] = {
@@ -51,7 +52,7 @@ for( let n of obj_names_rectangles )
             { "t" : tA     , "v" : 100 },  
             { "t" : tA+d   , "v" : 100 },  
             { "t" : tB     , "v" : 100 },       
-            { "t" : tB+d   , "v" : 100 },   
+            { "t" : tB+dB   , "v" : 100 },   
             { "t" : tC     , "v" : 0 },  
             { "t" : tC+d   , "v" : 0 },  
          
